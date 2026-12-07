@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+ollama
+qdrant-client
+pydantic
+pydantic-settings
+python-dotenv

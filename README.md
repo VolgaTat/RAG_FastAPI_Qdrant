@@ -76,10 +76,12 @@ Docker
 Ollama
 2. Установка зависимостей
 bash
+
 pip install fastapi uvicorn qdrant-client ollama pydantic-settings
 
-3. Запуск Qdrant
+4. Запуск Qdrant
 bash
+
 docker run -d \
   --name qdrant \
   -p 6333:6333 \
@@ -87,13 +89,13 @@ docker run -d \
   qdrant/qdrant
     Qdrant запускается отдельно от FastAPI. Данные коллекции сохраняются в локальном каталоге qdrant_storage.
 
-4. Загрузка моделей Ollama
+6. Загрузка моделей Ollama
 bash
 ollama pull qwen3-embedding:0.6b
 ollama pull qwen3.5:4b
     Убедитесь, что Ollama запущена и доступна по адресу http://localhost:11434.
 
-5. Настройка окружения
+7. Настройка окружения
 Создайте .env:
 **env**
 QDRANT_URL=http://localhost:6333
@@ -108,6 +110,7 @@ VECTOR_SIZE=1024
 
 6. Запуск приложения
 bash
+
 uvicorn main:app --port 8000
 
 #### При старте приложения:

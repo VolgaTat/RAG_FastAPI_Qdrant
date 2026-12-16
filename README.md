@@ -76,44 +76,45 @@ rag-service/
 ++ Ollama
 
 + Установка зависимостей
-bash
-
-```pip install fastapi uvicorn qdrant-client ollama pydantic-settings```
-
+```bash
+pip install fastapi uvicorn qdrant-client ollama pydantic-settings
+```
 4. Запуск Qdrant
-bash
+```bash
+docker run -d \
+  --name qdrant \
+  -p 6333:6333 \
+  -v "$(pwd)/qdrant_storage:/qdrant/storage" \
+  qdrant/qdrant
 
-```docker run -d \```
- ``` --name qdrant \```
-```  -p 6333:6333 \```
- ``` -v "$(pwd)/qdrant_storage:/qdrant/storage" \```
-```  qdrant/qdrant```
+```
 Qdrant запускается отдельно от FastAPI. Данные коллекции сохраняются в локальном каталоге qdrant_storage.
 
 6. Загрузка моделей Ollama
-bash
-```ollama pull qwen3-embedding:0.6b```
-```ollama pull qwen3.5:4b```
+```bash
+ollama pull qwen3-embedding:0.6b
+ollama pull qwen3.5:4b
+```
 Убедитесь, что Ollama запущена и доступна по адресу http://localhost:11434.
 
 8. Настройка окружения
 Создайте .env:
-**env**
-```QDRANT_URL=http://localhost:6333```
-```OLLAMA_HOST=http://localhost:11434```
 
-```EMBEDDING_MODEL=qwen3-embedding:0.6b```
-```LLM_MODEL=qwen3.5:4b```
+```python
+QDRANT_URL=http://localhost:6333
+OLLAMA_HOST=http://localhost:11434
 
-```COLLECTION_NAME=rag_docs```
-```MIN_SCORE=0.3```
-```VECTOR_SIZE=1024```
+EMBEDDING_MODEL=qwen3-embedding:0.6b
+LLM_MODEL=qwen3.5:4b
 
+COLLECTION_NAME=rag_docs
+MIN_SCORE=0.3
+VECTOR_SIZE=1024
+```
 6. Запуск приложения
-bash
-
-```uvicorn main:app --port 8000```
-
+```bash
+uvicorn main:app --port 8000
+```
 #### При старте приложения:
 + Проверяется наличие коллекции Qdrant.
 + При необходимости создаётся новая коллекция.
@@ -126,10 +127,11 @@ API предоставляет один endpoint:
 POST /ask
 
 Пример запроса:
-bash
-```curl -X POST http://localhost:8000/ask \```
-```  -H "Content-Type: application/json" \```
- ``` -d '{"question": "Как применить новые миграции?"}'```
+```bash
+curl -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "Как применить новые миграции?"}'
+```
 Пример ответа:
 json
 {

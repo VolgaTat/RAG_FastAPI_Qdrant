@@ -1,3 +1,6 @@
+docker run -d --name qdrant -p 6333:6333 -v "$(pwd)/qdrant_storage:/qdrant/storage" qdrant/qdrant
+uvicorn main:app --port 8000
+
 curl.exe -X POST "http://localhost:8000/ask" `
   -H "Content-Type: application/json" `
   -d '{\"question\": \"Как применить новые миграции?\"}'

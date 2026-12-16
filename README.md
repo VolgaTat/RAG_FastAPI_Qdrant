@@ -70,11 +70,12 @@ rag-service/
 
 
 Запуск проекта
-1. Требования
++ Требования
 Python 3.10+
 Docker
 Ollama
-2. Установка зависимостей
+
++ Установка зависимостей
 bash
 
 pip install fastapi uvicorn qdrant-client ollama pydantic-settings
